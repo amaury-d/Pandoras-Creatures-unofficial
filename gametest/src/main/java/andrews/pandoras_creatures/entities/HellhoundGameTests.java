@@ -1,5 +1,6 @@
 package andrews.pandoras_creatures.entities;
 
+import net.minecraft.world.entity.EntityTypes;
 import andrews.pandoras_creatures.test.PCGameTestRegistry;
 import andrews.pandoras_creatures.entities.hellhound.HellhoundVariantCatalog;
 import andrews.pandoras_creatures.registry.entity.PCEntityIds;
@@ -35,7 +36,7 @@ public final class HellhoundGameTests {
     public static void witherVariantAttackAppliesWither(GameTestHelper helper) {
         HellhoundEntity hellhound = helper.spawn(PCGameTestRegistry.entityType(PCEntityIds.HELLHOUND), HELLHOUND_POS);
         hellhound.setHellhoundType(HellhoundVariantCatalog.WITHER_TYPE);
-        Cow target = helper.spawn(EntityType.COW, TARGET_POS);
+        Cow target = helper.spawn(EntityTypes.COW, TARGET_POS);
 
         boolean hurt = hellhound.doHurtTarget(helper.getLevel(), target);
 

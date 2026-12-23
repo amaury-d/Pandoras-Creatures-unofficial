@@ -80,21 +80,21 @@ public class EndTrollBoxColoringRecipe extends ShapelessRecipe {
     }
 
     private static DyeColor dyeColorFromItem(DyeItem dyeItem) {
-        if (dyeItem == Items.WHITE_DYE) return DyeColor.WHITE;
-        if (dyeItem == Items.ORANGE_DYE) return DyeColor.ORANGE;
-        if (dyeItem == Items.MAGENTA_DYE) return DyeColor.MAGENTA;
-        if (dyeItem == Items.LIGHT_BLUE_DYE) return DyeColor.LIGHT_BLUE;
-        if (dyeItem == Items.YELLOW_DYE) return DyeColor.YELLOW;
-        if (dyeItem == Items.LIME_DYE) return DyeColor.LIME;
-        if (dyeItem == Items.PINK_DYE) return DyeColor.PINK;
-        if (dyeItem == Items.GRAY_DYE) return DyeColor.GRAY;
-        if (dyeItem == Items.LIGHT_GRAY_DYE) return DyeColor.LIGHT_GRAY;
-        if (dyeItem == Items.CYAN_DYE) return DyeColor.CYAN;
-        if (dyeItem == Items.PURPLE_DYE) return DyeColor.PURPLE;
-        if (dyeItem == Items.BLUE_DYE) return DyeColor.BLUE;
-        if (dyeItem == Items.BROWN_DYE) return DyeColor.BROWN;
-        if (dyeItem == Items.GREEN_DYE) return DyeColor.GREEN;
-        if (dyeItem == Items.RED_DYE) return DyeColor.RED;
+        if (dyeItem == Items.DYE.white()) return DyeColor.WHITE;
+        if (dyeItem == Items.DYE.orange()) return DyeColor.ORANGE;
+        if (dyeItem == Items.DYE.magenta()) return DyeColor.MAGENTA;
+        if (dyeItem == Items.DYE.lightBlue()) return DyeColor.LIGHT_BLUE;
+        if (dyeItem == Items.DYE.yellow()) return DyeColor.YELLOW;
+        if (dyeItem == Items.DYE.lime()) return DyeColor.LIME;
+        if (dyeItem == Items.DYE.pink()) return DyeColor.PINK;
+        if (dyeItem == Items.DYE.gray()) return DyeColor.GRAY;
+        if (dyeItem == Items.DYE.lightGray()) return DyeColor.LIGHT_GRAY;
+        if (dyeItem == Items.DYE.cyan()) return DyeColor.CYAN;
+        if (dyeItem == Items.DYE.purple()) return DyeColor.PURPLE;
+        if (dyeItem == Items.DYE.blue()) return DyeColor.BLUE;
+        if (dyeItem == Items.DYE.brown()) return DyeColor.BROWN;
+        if (dyeItem == Items.DYE.green()) return DyeColor.GREEN;
+        if (dyeItem == Items.DYE.red()) return DyeColor.RED;
         return DyeColor.BLACK;
     }
 

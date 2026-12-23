@@ -75,26 +75,26 @@ public class EndTrollBoxBlockEntityRenderer implements BlockEntityRenderer<EndTr
         switch (state.direction) {
             case DOWN -> {
                 poseStack.translate(0.0F, 2.0F, 0.0F);
-                poseStack.mulPose(Axis.XP.rotationDegrees(180.0F));
+                poseStack.rotate(Axis.XP.rotationDegrees(180.0F));
             }
             case NORTH -> {
                 poseStack.translate(0.0F, 1.0F, 1.0F);
-                poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
-                poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
+                poseStack.rotate(Axis.XP.rotationDegrees(90.0F));
+                poseStack.rotate(Axis.ZP.rotationDegrees(180.0F));
             }
             case SOUTH -> {
                 poseStack.translate(0.0F, 1.0F, -1.0F);
-                poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
+                poseStack.rotate(Axis.XP.rotationDegrees(90.0F));
             }
             case WEST -> {
                 poseStack.translate(-1.0F, 1.0F, 0.0F);
-                poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
-                poseStack.mulPose(Axis.ZN.rotationDegrees(90.0F));
+                poseStack.rotate(Axis.XP.rotationDegrees(90.0F));
+                poseStack.rotate(Axis.ZN.rotationDegrees(90.0F));
             }
             case EAST -> {
                 poseStack.translate(1.0F, 1.0F, 0.0F);
-                poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
-                poseStack.mulPose(Axis.ZP.rotationDegrees(90.0F));
+                poseStack.rotate(Axis.XP.rotationDegrees(90.0F));
+                poseStack.rotate(Axis.ZP.rotationDegrees(90.0F));
             }
             default -> {
             }
@@ -130,26 +130,26 @@ public class EndTrollBoxBlockEntityRenderer implements BlockEntityRenderer<EndTr
 
         poseStack.pushPose();
         poseStack.translate(0.0F, (pixelSize * 13.5F), (pixelSize * -6.0F));
-        poseStack.mulPose(Axis.XP.rotationDegrees(30.0F * progress));
+        poseStack.rotate(Axis.XP.rotationDegrees(30.0F * progress));
         poseStack.translate(-0.0F, -(pixelSize * 13.5F), -(pixelSize * -6.0F));
         submitPart(submitNodeCollector, poseStack, renderType, this.blockModel.lid_front, packedLight, packedOverlay, state.breakProgress);
         poseStack.popPose();
 
         poseStack.pushPose();
         poseStack.translate(0.0F, (pixelSize * 13.5F), (pixelSize * 6.0F));
-        poseStack.mulPose(Axis.XN.rotationDegrees(30.0F * progress));
+        poseStack.rotate(Axis.XN.rotationDegrees(30.0F * progress));
         poseStack.translate(-0.0F, -(pixelSize * 13.5F), -(pixelSize * 6.0F));
         submitPart(submitNodeCollector, poseStack, renderType, this.blockModel.lid_back, packedLight, packedOverlay, state.breakProgress);
         poseStack.popPose();
 
         poseStack.pushPose();
         poseStack.translate((pixelSize * 6.0F), (pixelSize * 13.5F), 0.0F);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(10.0F * progress));
+        poseStack.rotate(Axis.ZP.rotationDegrees(10.0F * progress));
         poseStack.translate(-(pixelSize * 6.0F), -(pixelSize * 13.5F), 0.0F);
         submitPart(submitNodeCollector, poseStack, renderType, this.blockModel.lid_left, packedLight, packedOverlay, state.breakProgress);
         poseStack.pushPose();
         poseStack.translate((pixelSize * 6.0F), (pixelSize * 11.5F), 0.0F);
-        poseStack.mulPose(Axis.ZN.rotationDegrees(65.0F * progress));
+        poseStack.rotate(Axis.ZN.rotationDegrees(65.0F * progress));
         poseStack.translate(-(pixelSize * 6.0F), -(pixelSize * 11.5F), 0.0F);
         submitPart(submitNodeCollector, poseStack, renderType, this.blockModel.lid_top_left, packedLight, packedOverlay, state.breakProgress);
         poseStack.popPose();
@@ -157,12 +157,12 @@ public class EndTrollBoxBlockEntityRenderer implements BlockEntityRenderer<EndTr
 
         poseStack.pushPose();
         poseStack.translate((pixelSize * -6.0F), (pixelSize * 13.5F), 0.0F);
-        poseStack.mulPose(Axis.ZN.rotationDegrees(10.0F * progress));
+        poseStack.rotate(Axis.ZN.rotationDegrees(10.0F * progress));
         poseStack.translate(-(pixelSize * -6.0F), -(pixelSize * 13.5F), 0.0F);
         submitPart(submitNodeCollector, poseStack, renderType, this.blockModel.lid_right, packedLight, packedOverlay, state.breakProgress);
         poseStack.pushPose();
         poseStack.translate((pixelSize * -6.0F), (pixelSize * 11.5F), 0.0F);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(65.0F * progress));
+        poseStack.rotate(Axis.ZP.rotationDegrees(65.0F * progress));
         poseStack.translate(-(pixelSize * -6.0F), -(pixelSize * 11.5F), 0.0F);
         submitPart(submitNodeCollector, poseStack, renderType, this.blockModel.lid_top_right, packedLight, packedOverlay, state.breakProgress);
         poseStack.popPose();
@@ -193,7 +193,10 @@ public class EndTrollBoxBlockEntityRenderer implements BlockEntityRenderer<EndTr
     }
 
     private static void submitPart(SubmitNodeCollector submitNodeCollector, PoseStack poseStack, RenderType renderType, ModelPart part, int packedLight, int packedOverlay, ModelFeatureRenderer.CrumblingOverlay crumblingOverlay) {
-        submitNodeCollector.submitModelPart(part, poseStack, renderType, packedLight, packedOverlay, null, false, false, -1, crumblingOverlay, 0);
+        submitNodeCollector.submitModelPart(part, poseStack, renderType, packedLight, packedOverlay, null, -1, 0);
+        if (crumblingOverlay != null) {
+            submitNodeCollector.order(1).submitCrumblingOverlay(part, poseStack, renderType, packedLight, packedOverlay, -1, crumblingOverlay);
+        }
     }
 
     public static class State extends BlockEntityRenderState {

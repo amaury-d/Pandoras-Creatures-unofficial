@@ -1,5 +1,7 @@
 package andrews.pandoras_creatures.gametest;
 
+import net.minecraft.world.attribute.EnvironmentAttributes;
+import net.minecraft.world.level.biome.MobSpawnSettings;
 import andrews.pandoras_creatures.registry.entity.PCEntityIds;
 import andrews.pandoras_creatures.test.PCGameTestRegistry;
 import com.mojang.datafixers.util.Pair;
@@ -54,7 +56,7 @@ public final class PCNaturalSpawnGameTests {
                 "Natural hostile spawning requires a non-peaceful GameTest server");
         LevelData.RespawnData respawnData = helper.getLevel().getRespawnData();
         helper.assertTrue(respawnData.dimension() != helper.getLevel().dimension()
-                        || !respawnData.pos().closerToCenterThan(spawnPos.getCenter(), 24.0),
+                        || !respawnData.pos().closerToCenterThan(net.minecraft.world.phys.Vec3.atCenterOf(spawnPos), 24.0),
                 "Natural spawn fixture must be more than 24 blocks from the world spawn point");
 
         ServerPlayer player = helper.makeMockServerPlayerInLevel();
@@ -85,7 +87,7 @@ public final class PCNaturalSpawnGameTests {
                     helper.getLevel(),
                     helper.getLevel().getChunk(spawnPos),
                     spawnPos,
-                    (candidate, pos, chunk) -> {
+                    (candidate, spawnLevel, pos, chunk) -> {
                         eligibleCandidates[0]++;
                         return naturallySpawned.isEmpty() && candidate == arachnon;
                     },
@@ -115,8 +117,8 @@ public final class PCNaturalSpawnGameTests {
     }
 
     private static boolean hasRuntimeSpawnEntry(Holder<Biome> biome, EntityType<?> entityType) {
-        return biome.value().getMobSettings()
-                .getMobs(entityType.getCategory())
+        MobSpawnSettings settings = biome.value().getAttributes().applyModifier(EnvironmentAttributes.NATURAL_MOB_SPAWNS, MobSpawnSettings.EMPTY);
+        return settings.getMobsToSpawn(entityType.getCategory())
                 .unwrap()
                 .stream()
                 .anyMatch(weightedSpawner -> weightedSpawner.value().type() == entityType);

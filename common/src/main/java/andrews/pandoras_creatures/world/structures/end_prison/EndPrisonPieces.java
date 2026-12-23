@@ -1,5 +1,6 @@
 package andrews.pandoras_creatures.world.structures.end_prison;
 
+import net.minecraft.world.entity.EntityTypes;
 import andrews.pandoras_creatures.PandorasCreaturesCommon;
 import andrews.pandoras_creatures.registry.structure.PCStructureIds;
 import net.minecraft.core.BlockPos;
@@ -109,7 +110,7 @@ public class EndPrisonPieces {
                 }
             } else if (box.isInside(pos) && Level.isInSpawnableBounds(pos)) {
                 if (name.startsWith("Sentry")) {
-                    Shulker shulker = EntityType.SHULKER.create(level.getLevel(), EntitySpawnReason.STRUCTURE);
+                    Shulker shulker = EntityTypes.SHULKER.create(level.getLevel(), EntitySpawnReason.STRUCTURE);
                     if (shulker != null) {
                         shulker.setPos(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
                         level.addFreshEntity(shulker);

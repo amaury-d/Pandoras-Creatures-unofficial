@@ -68,7 +68,7 @@ public class PCItemRenderer implements NoDataSpecialModelRenderer {
     }
 
     private static void submitPart(SubmitNodeCollector submitNodeCollector, PoseStack poseStack, RenderType renderType, ModelPart part, int packedLight, int packedOverlay) {
-        submitNodeCollector.submitModelPart(part, poseStack, renderType, packedLight, packedOverlay, null, false, false, -1, (ModelFeatureRenderer.CrumblingOverlay) null, 0);
+        submitNodeCollector.submitModelPart(part, poseStack, renderType, packedLight, packedOverlay, null, -1, 0);
     }
 
     public record Unbaked(Identifier texture) implements NoDataSpecialModelRenderer.Unbaked {

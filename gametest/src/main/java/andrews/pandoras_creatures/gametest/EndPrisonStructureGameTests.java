@@ -53,8 +53,8 @@ public final class EndPrisonStructureGameTests {
     public static void structureTemplatesLoadWithRealSize(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
 
-        Optional<StructureTemplate> body = level.getStructureManager().get(PCStructureIds.id(PCStructureIds.END_PRISON_BODY_TEMPLATE));
-        Optional<StructureTemplate> ship = level.getStructureManager().get(net.minecraft.resources.Identifier.parse(andrews.pandoras_creatures.world.structures.end_prison.EndPrisonBehaviorRules.VANILLA_SHIP_TEMPLATE));
+        Optional<StructureTemplate> body = level.getStructureTemplateManager().get(PCStructureIds.id(PCStructureIds.END_PRISON_BODY_TEMPLATE));
+        Optional<StructureTemplate> ship = level.getStructureTemplateManager().get(net.minecraft.resources.Identifier.parse(andrews.pandoras_creatures.world.structures.end_prison.EndPrisonBehaviorRules.VANILLA_SHIP_TEMPLATE));
 
         helper.assertTrue(body.isPresent(), "End Prison body template NBT should load");
         helper.assertTrue(ship.isPresent(), "Vanilla End City ship template NBT should load");
@@ -79,8 +79,9 @@ public final class EndPrisonStructureGameTests {
                 level.registryAccess(),
                 generator,
                 generator.getBiomeSource(),
+                level.getChunkSource().randomState().createClimateSampler(net.minecraft.world.level.levelgen.densityfunction.SamplerContext.EMPTY_UNCACHED),
                 level.getChunkSource().randomState(),
-                level.getStructureManager(),
+                level.getStructureTemplateManager(),
                 level.getSeed(),
                 new ChunkPos(origin.getX() >> 4, origin.getZ() >> 4),
                 0,
@@ -120,7 +121,8 @@ public final class EndPrisonStructureGameTests {
             ChunkPos candidate = new ChunkPos(baseChunkX + attempt * 4, baseChunkZ);
             StructureStart candidateStart = endPrison.generate(
                     endPrisonHolder, Level.END, end.registryAccess(), generator, generator.getBiomeSource(),
-                    end.getChunkSource().randomState(), end.getStructureManager(), end.getSeed(),
+                    end.getChunkSource().randomState().createClimateSampler(net.minecraft.world.level.levelgen.densityfunction.SamplerContext.EMPTY_UNCACHED),
+                    end.getChunkSource().randomState(), end.getStructureTemplateManager(), end.getSeed(),
                     candidate, 0, end, biome -> true);
             if (!candidateStart.isValid() || candidateStart.getPieces().isEmpty()
                     || !(candidateStart.getPieces().get(0) instanceof PoolElementStructurePiece candidateBody)) {
@@ -144,7 +146,7 @@ public final class EndPrisonStructureGameTests {
 
         BlockPos expectedPosition = officialShipPosition(bodyPiece.getPosition(), bodyPiece.getRotation());
         Rotation expectedRotation = officialShipRotation(bodyPiece.getRotation());
-        BoundingBox expectedBox = new EndPrisonPieces.Piece(end.getStructureManager(), expectedPosition, expectedRotation)
+        BoundingBox expectedBox = new EndPrisonPieces.Piece(end.getStructureTemplateManager(), expectedPosition, expectedRotation)
                 .getBoundingBox();
         BoundingBox actualBox = generatedShip.getBoundingBox();
         helper.assertTrue(sameBox(actualBox, expectedBox),
@@ -213,8 +215,9 @@ public final class EndPrisonStructureGameTests {
                         end.registryAccess(),
                         generator,
                         generator.getBiomeSource(),
+                        end.getChunkSource().randomState().createClimateSampler(net.minecraft.world.level.levelgen.densityfunction.SamplerContext.EMPTY_UNCACHED),
                         end.getChunkSource().randomState(),
-                        end.getStructureManager(),
+                        end.getStructureTemplateManager(),
                         end.getSeed(),
                         candidate,
                         0,

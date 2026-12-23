@@ -237,7 +237,7 @@ public class BufflonEntity extends AnimatedCreatureEntity implements BufflonAcce
             target.setDeltaMovement(target.getDeltaMovement().add(
                     BufflonCombatRules.getAttackKnockback(this.position(), target.position(), TARGET_KNOCKBACK_STRENGTH)
             ));
-            target.hurtMarked = true;
+            target.syncVelocity = true;
             // Enchantment damage effects are now applied automatically
         }
         return flag;
@@ -303,7 +303,7 @@ public class BufflonEntity extends AnimatedCreatureEntity implements BufflonAcce
                         Entity entity = this.getPassengers().get(i);
                         entity.stopRiding();
                         entity.setDeltaMovement(entity.getDeltaMovement().add((random.nextInt(3) - 1) * PASSENGER_THROW_HORIZONTAL_SPEED, PASSENGER_THROW_VERTICAL_SPEED, (random.nextInt(3) - 1) * PASSENGER_THROW_HORIZONTAL_SPEED));
-                        entity.hurtMarked = true;
+                        entity.syncVelocity = true;
                         PandorasCreaturesCommon.platform().entities().syncAnimation(this, THROW_ANIMATION);
                     }
                     this.broadcastTameResult(false);

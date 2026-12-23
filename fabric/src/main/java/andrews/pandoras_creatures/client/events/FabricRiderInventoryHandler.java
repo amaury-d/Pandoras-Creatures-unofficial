@@ -22,7 +22,7 @@ public final class FabricRiderInventoryHandler {
     }
 
     private static void onEndClientTick(Minecraft minecraft) {
-        if (!(minecraft.screen instanceof InventoryScreen) || minecraft.player == null) {
+        if (!(minecraft.gui.screen() instanceof InventoryScreen) || minecraft.player == null) {
             return;
         }
 
@@ -31,7 +31,7 @@ public final class FabricRiderInventoryHandler {
             return;
         }
 
-        minecraft.setScreen(null);
+        minecraft.gui.setScreen(null);
         PandorasCreaturesCommon.platform().network().requestBufflonInventory(bufflon.getBufflonId());
     }
 }

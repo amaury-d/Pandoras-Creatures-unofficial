@@ -137,7 +137,7 @@ public class TargetUnderneathGoal<T extends LivingEntity> extends TargetGoal {
             if (AcidicArchvineTargetingRules.shouldPullTarget(dist)) {
                 Vec3 pull = AcidicArchvineTargetingRules.createPullVector(this.mob.position(), this.nearestTarget.position());
                 this.nearestTarget.setDeltaMovement(this.nearestTarget.getDeltaMovement().add(pull));
-        this.nearestTarget.hurtMarked = true;
+        this.nearestTarget.syncVelocity = true;
             } else {
                 if (AcidicArchvineTargetingRules.shouldTeleportTarget(dist)) {
                     this.mob.level().broadcastEntityEvent(this.mob, AcidicArchvineAttackState.CHEWING.entityEventId());
@@ -157,7 +157,7 @@ public class TargetUnderneathGoal<T extends LivingEntity> extends TargetGoal {
                         this.nearestTarget.teleportTo(this.mob.getX(), this.mob.getY() - 0.5, this.mob.getZ());
                     }
                     this.nearestTarget.setDeltaMovement(0, 0, 0);
-        this.nearestTarget.hurtMarked = true;
+        this.nearestTarget.syncVelocity = true;
                     if (this.nearestTarget instanceof ServerPlayer serverPlayer) {
                         serverPlayer.getAbilities().mayfly = true;
                         serverPlayer.onUpdateAbilities();
@@ -172,7 +172,7 @@ public class TargetUnderneathGoal<T extends LivingEntity> extends TargetGoal {
                     this.biteCooldown = AcidicArchvineTargetingRules.BITE_COOLDOWN_TICKS;
                 }
             }
-            this.nearestTarget.hurtMarked = true;
+            this.nearestTarget.syncVelocity = true;
         }
     }
 

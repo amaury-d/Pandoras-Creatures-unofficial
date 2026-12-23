@@ -145,7 +145,7 @@ public class SeahorseEntity extends BucketableMobEntity {
         if (!this.isInWater() && this.onGround() && this.verticalCollision) {
             this.setDeltaMovement(this.getDeltaMovement().add((this.random.nextFloat() * 2.0F - 1.0F) * 0.05F, 0.4D, (this.random.nextFloat() * 2.0F - 1.0F) * 0.05F));
             this.setOnGround(false);
-            this.hurtMarked = true;
+            this.syncVelocity = true;
             this.playSound(SoundEvents.COD_FLOP, this.getSoundVolume(), 1.2F);
         }
 

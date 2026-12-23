@@ -147,7 +147,7 @@ public class PCMeleeAttackGoal extends Goal {
         double d0 = this.getAttackReachSqr(enemy);
         if (distToEnemySqr <= d0 && this.attackTick <= 0) {
             this.resetAttackCooldown();
-            this.attacker.swing(InteractionHand.MAIN_HAND);
+            this.attacker.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT);
             if (this.attacker.level() instanceof ServerLevel serverLevel) {
                 this.attacker.doHurtTarget(serverLevel, enemy);
             }

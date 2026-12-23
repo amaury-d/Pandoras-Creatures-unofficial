@@ -329,11 +329,11 @@ public class EndTrollEntity extends AnimatedMonsterEntity {
                 if (entity instanceof Player player) {
                     if (!player.isSpectator() && !player.isCreative()) {
                         entity.setDeltaMovement(entity.getDeltaMovement().add(this.position().subtract(entity.position()).multiply(-throwPower, -throwPower, -throwPower)));
-                        entity.hurtMarked = true;
+                        entity.syncVelocity = true;
                     }
                 } else if (entity instanceof LivingEntity) {
                     entity.setDeltaMovement(entity.getDeltaMovement().add(this.position().subtract(entity.position()).multiply(-throwPower, -throwPower, -throwPower)));
-                    entity.hurtMarked = true;
+                    entity.syncVelocity = true;
                 }
             }
         }

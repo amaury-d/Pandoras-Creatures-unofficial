@@ -44,8 +44,7 @@ public final class FabricPlantHatArmorRenderer {
                     RenderTypes.armorCutoutNoCull(TEXTURE),
                     light,
                     OverlayTexture.NO_OVERLAY,
-                    -1,
-                    null
+                    -1
             );
         }, PCFabricItems.getItem(PCItemIds.PLANT_HAT));
     }

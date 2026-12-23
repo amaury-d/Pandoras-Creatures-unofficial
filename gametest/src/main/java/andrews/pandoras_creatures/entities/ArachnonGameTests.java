@@ -1,5 +1,6 @@
 package andrews.pandoras_creatures.entities;
 
+import net.minecraft.world.entity.EntityTypes;
 import andrews.pandoras_creatures.test.PCGameTestRegistry;
 import andrews.pandoras_creatures.entities.arachnon.ArachnonAttackRules;
 import andrews.pandoras_creatures.registry.entity.PCEntityIds;
@@ -17,7 +18,7 @@ public final class ArachnonGameTests {
 
     public static void doHurtTargetStartsAttackTimerAndDamagesTarget(GameTestHelper helper) {
         ArachnonEntity arachnon = helper.spawn(PCGameTestRegistry.entityType(PCEntityIds.ARACHNON), ARACHNON_POS);
-        Cow target = helper.spawn(EntityType.COW, TARGET_POS);
+        Cow target = helper.spawn(EntityTypes.COW, TARGET_POS);
 
         boolean hurt = arachnon.doHurtTarget(helper.getLevel(), target);
 
@@ -29,7 +30,7 @@ public final class ArachnonGameTests {
 
     public static void aiStepTicksAttackTimerDown(GameTestHelper helper) {
         ArachnonEntity arachnon = helper.spawn(PCGameTestRegistry.entityType(PCEntityIds.ARACHNON), ARACHNON_POS);
-        Cow target = helper.spawn(EntityType.COW, TARGET_POS);
+        Cow target = helper.spawn(EntityTypes.COW, TARGET_POS);
         arachnon.doHurtTarget(helper.getLevel(), target);
 
         arachnon.aiStep();

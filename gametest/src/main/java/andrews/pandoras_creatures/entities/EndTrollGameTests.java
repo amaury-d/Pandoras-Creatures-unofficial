@@ -1,5 +1,6 @@
 package andrews.pandoras_creatures.entities;
 
+import net.minecraft.world.entity.EntityTypes;
 import andrews.pandoras_creatures.test.PCGameTestRegistry;
 import andrews.pandoras_creatures.PandorasCreaturesCommon;
 import andrews.pandoras_creatures.advancement.PCAdvancements;
@@ -45,7 +46,7 @@ public final class EndTrollGameTests {
 
     public static void standingAiTicksCombatCooldowns(GameTestHelper helper) {
         EndTrollEntity endTroll = helper.spawn(PCGameTestRegistry.entityType(PCEntityIds.END_TROLL), END_TROLL_POS);
-        Cow target = helper.spawn(EntityType.COW, TARGET_POS);
+        Cow target = helper.spawn(EntityTypes.COW, TARGET_POS);
 
         endTroll.setEntityStanding(true);
         endTroll.setHasScreamed(true);
@@ -64,7 +65,7 @@ public final class EndTrollGameTests {
 
     public static void punchAttackHurtsLivingTarget(GameTestHelper helper) {
         EndTrollEntity endTroll = helper.spawn(PCGameTestRegistry.entityType(PCEntityIds.END_TROLL), END_TROLL_POS);
-        Cow target = helper.spawn(EntityType.COW, TARGET_POS);
+        Cow target = helper.spawn(EntityTypes.COW, TARGET_POS);
         float initialHealth = target.getHealth();
 
         boolean attackSucceeded = endTroll.performPunchAttack(target, false);
@@ -86,7 +87,7 @@ public final class EndTrollGameTests {
 
     public static void meleeGoalKeepsRunningWhilePunchAnimationIsActive(GameTestHelper helper) {
         EndTrollEntity endTroll = helper.spawn(PCGameTestRegistry.entityType(PCEntityIds.END_TROLL), END_TROLL_POS);
-        Cow target = helper.spawn(EntityType.COW, TARGET_POS);
+        Cow target = helper.spawn(EntityTypes.COW, TARGET_POS);
         EndTrollAttackGoal attackGoal = new EndTrollAttackGoal(endTroll, 0.3D, false);
 
         endTroll.setEntityStanding(true);
@@ -101,7 +102,7 @@ public final class EndTrollGameTests {
 
     public static void meleeGoalKeepsRunningAtCloseRangeWithoutPath(GameTestHelper helper) {
         EndTrollEntity endTroll = helper.spawn(PCGameTestRegistry.entityType(PCEntityIds.END_TROLL), END_TROLL_POS);
-        Cow target = helper.spawn(EntityType.COW, TARGET_POS);
+        Cow target = helper.spawn(EntityTypes.COW, TARGET_POS);
         EndTrollAttackGoal attackGoal = new EndTrollAttackGoal(endTroll, 0.3D, false);
 
         endTroll.setEntityStanding(true);
@@ -152,7 +153,7 @@ public final class EndTrollGameTests {
 
     public static void peacefulDifficultyClearsCombatState(GameTestHelper helper) {
         EndTrollEntity endTroll = helper.spawn(PCGameTestRegistry.entityType(PCEntityIds.END_TROLL), END_TROLL_POS);
-        Cow target = helper.spawn(EntityType.COW, TARGET_POS);
+        Cow target = helper.spawn(EntityTypes.COW, TARGET_POS);
 
         endTroll.setEntityStanding(true);
         endTroll.setHasScreamed(true);

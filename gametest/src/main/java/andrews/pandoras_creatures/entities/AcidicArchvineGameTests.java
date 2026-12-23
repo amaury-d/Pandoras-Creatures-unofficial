@@ -1,5 +1,6 @@
 package andrews.pandoras_creatures.entities;
 
+import net.minecraft.world.entity.EntityTypes;
 import andrews.pandoras_creatures.test.PCGameTestRegistry;
 import andrews.pandoras_creatures.registry.entity.PCEntityIds;
 import andrews.pandoras_creatures.test.PCGameTestSerialization;
@@ -32,7 +33,7 @@ public final class AcidicArchvineGameTests {
 
     public static void biteAttackDamagesLivingTarget(GameTestHelper helper) {
         AcidicArchvineEntity archvine = helper.spawn(PCGameTestRegistry.entityType(PCEntityIds.ACIDIC_ARCHVINE), ARCHVINE_POS);
-        Cow target = helper.spawn(EntityType.COW, TARGET_POS);
+        Cow target = helper.spawn(EntityTypes.COW, TARGET_POS);
         float initialHealth = target.getHealth();
 
         boolean attackSucceeded = archvine.doHurtTarget(helper.getLevel(), target);

@@ -16,7 +16,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 import java.util.List;
@@ -76,9 +76,9 @@ public final class PCPlantGameTests {
     private static void placeConfiguredPlant(GameTestHelper helper, PlantDefinition plant, BlockPos relativeOrigin) {
         BlockPos origin = helper.absolutePos(relativeOrigin);
         Block expectedBlock = PandorasCreaturesCommon.platform().registry().block(plant.blockId());
-        Registry<ConfiguredFeature<?, ?>> features = helper.getLevel().registryAccess()
-                .lookupOrThrow(Registries.CONFIGURED_FEATURE);
-        ConfiguredFeature<?, ?> configuredFeature = features.getValue(Identifier.fromNamespaceAndPath(
+        Registry<Feature> features = helper.getLevel().registryAccess()
+                .lookupOrThrow(Registries.FEATURE);
+        Feature configuredFeature = features.getValue(Identifier.fromNamespaceAndPath(
                 "pandoras_creatures", plant.featureId()));
         helper.assertTrue(configuredFeature != null, "Configured plant feature should load: " + plant.featureId());
 

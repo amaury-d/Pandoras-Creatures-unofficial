@@ -54,7 +54,7 @@ public final class EndPrisonShipGameTests {
     }
 
     private static PlacedShip prepareShip(ServerLevel level, BlockPos origin, Rotation rotation) {
-        StructureTemplateManager templates = level.getStructureManager();
+        StructureTemplateManager templates = level.getStructureTemplateManager();
         EndPrisonPieces.Piece piece = new EndPrisonPieces.Piece(templates, origin, rotation);
         BoundingBox box = piece.getBoundingBox();
         Structure structure = level.registryAccess().lookupOrThrow(Registries.STRUCTURE)

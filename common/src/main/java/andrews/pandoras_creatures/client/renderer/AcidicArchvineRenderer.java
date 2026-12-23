@@ -40,7 +40,7 @@ public class AcidicArchvineRenderer extends PCMobRenderer<AcidicArchvineEntity, 
         super.setupRotations(state, poseStack, bodyRot, entityScale);
         // Acidic Archvines attach to ceilings; flip the legacy upright model so it hangs downward.
         poseStack.translate(0.0F, (state.boundingBoxHeight + 0.1F) / entityScale, 0.0F);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
+        poseStack.rotate(Axis.ZP.rotationDegrees(180.0F));
     }
 
     @Override
@@ -69,8 +69,8 @@ public class AcidicArchvineRenderer extends PCMobRenderer<AcidicArchvineEntity, 
 
         float pitch = (float) Math.acos(normalizedTongueVector.y);
         float yaw = (float) Math.atan2(normalizedTongueVector.z, normalizedTongueVector.x);
-        poseStack.mulPose(Axis.YP.rotationDegrees(((float) Math.PI / 2.0F - yaw) * Mth.RAD_TO_DEG));
-        poseStack.mulPose(Axis.XP.rotationDegrees(pitch * Mth.RAD_TO_DEG));
+        poseStack.rotate(Axis.YP.rotationDegrees(((float) Math.PI / 2.0F - yaw) * Mth.RAD_TO_DEG));
+        poseStack.rotate(Axis.XP.rotationDegrees(pitch * Mth.RAD_TO_DEG));
 
         float rotation = animationTime * 0.05F * -1.5F;
         int red = 255;

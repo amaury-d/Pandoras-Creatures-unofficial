@@ -41,7 +41,6 @@ public abstract class AnimatedMonsterEntity extends AnimatedCreatureEntity imple
      */
     @Override
     public void aiStep() {
-        this.updateSwingTime();
         this.lightBehaviourLogic();
         super.aiStep();
     }

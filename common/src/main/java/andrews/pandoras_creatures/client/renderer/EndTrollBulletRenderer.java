@@ -42,12 +42,12 @@ public abstract class EndTrollBulletRenderer<T extends AbstractEndTrollBulletEnt
 
         poseStack.pushPose();
         poseStack.translate(0.0F, 0.15F, 0.0F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(Mth.sin(ageInTicks * 0.1F) * 180.0F));
-        poseStack.mulPose(Axis.XP.rotationDegrees(Mth.cos(ageInTicks * 0.1F) * 180.0F));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(Mth.sin(ageInTicks * 0.15F) * 360.0F));
+        poseStack.rotate(Axis.YP.rotationDegrees(Mth.sin(ageInTicks * 0.1F) * 180.0F));
+        poseStack.rotate(Axis.XP.rotationDegrees(Mth.cos(ageInTicks * 0.1F) * 180.0F));
+        poseStack.rotate(Axis.ZP.rotationDegrees(Mth.sin(ageInTicks * 0.15F) * 360.0F));
         poseStack.scale(-0.5F, -0.5F, 0.5F);
 
-        submitNodeCollector.submitModel(this.model, state, poseStack, this.texture, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+        submitNodeCollector.submitModel(this.model, state, poseStack, this.texture, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
 
         poseStack.scale(1.5F, 1.5F, 1.5F);
         submitNodeCollector.order(1).submitModel(
@@ -59,8 +59,7 @@ public abstract class EndTrollBulletRenderer<T extends AbstractEndTrollBulletEnt
                 OverlayTexture.NO_OVERLAY,
                 TRANSLUCENT_WHITE,
                 null,
-                state.outlineColor,
-                null
+                state.outlineColor
         );
 
         poseStack.popPose();

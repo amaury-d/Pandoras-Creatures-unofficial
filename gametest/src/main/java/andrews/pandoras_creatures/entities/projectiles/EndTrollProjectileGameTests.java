@@ -1,5 +1,6 @@
 package andrews.pandoras_creatures.entities.projectiles;
 
+import net.minecraft.world.entity.EntityTypes;
 import andrews.pandoras_creatures.test.PCGameTestRegistry;
 import andrews.pandoras_creatures.entities.EndTrollEntity;
 import andrews.pandoras_creatures.registry.entity.PCEntityIds;
@@ -22,7 +23,7 @@ public final class EndTrollProjectileGameTests {
 
     public static void projectileSaveDataRestoresOwnerTargetAndMotion(GameTestHelper helper) {
         EndTrollEntity owner = helper.spawn(PCGameTestRegistry.entityType(PCEntityIds.END_TROLL), OWNER_POS);
-        Cow target = helper.spawn(EntityType.COW, TARGET_POS);
+        Cow target = helper.spawn(EntityTypes.COW, TARGET_POS);
         EndTrollBulletPoisonEntity bullet = new EndTrollBulletPoisonEntity(helper.getLevel(), owner, target, Direction.Axis.X);
 
         bullet.steps = 7;
@@ -47,7 +48,7 @@ public final class EndTrollProjectileGameTests {
 
     public static void poisonBulletHitAppliesEffectAndDiscards(GameTestHelper helper) {
         EndTrollEntity owner = helper.spawn(PCGameTestRegistry.entityType(PCEntityIds.END_TROLL), OWNER_POS);
-        Cow target = helper.spawn(EntityType.COW, TARGET_POS);
+        Cow target = helper.spawn(EntityTypes.COW, TARGET_POS);
         EndTrollBulletPoisonEntity bullet = new EndTrollBulletPoisonEntity(helper.getLevel(), owner, target, Direction.Axis.X);
 
         bullet.bulletHit(new EntityHitResult(target));

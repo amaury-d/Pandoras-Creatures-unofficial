@@ -327,7 +327,7 @@ public abstract class AbstractEndTrollBulletEntity extends Entity {
             this.targetDeltaZ = totalPosZ / deltaTotal * 0.15D;
         }
 
-        this.hurtMarked = true;
+        this.syncVelocity = true;
         this.steps = EndTrollProjectileRules.computeStepCount(this.random.nextInt(5));
     }
 
