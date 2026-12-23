@@ -21,7 +21,7 @@ public final class PCConfiguredFeatureDataProvider implements DataProvider {
     private final PackOutput.PathProvider configuredFeaturePathProvider;
 
     public PCConfiguredFeatureDataProvider(PackOutput output) {
-        this.configuredFeaturePathProvider = output.createPathProvider(PackOutput.Target.DATA_PACK, "worldgen/configured_feature");
+        this.configuredFeaturePathProvider = output.createPathProvider(PackOutput.Target.DATA_PACK, "worldgen/feature");
     }
 
     @Override
@@ -42,16 +42,9 @@ public final class PCConfiguredFeatureDataProvider implements DataProvider {
         JsonObject root = new JsonObject();
         root.addProperty("type", "minecraft:simple_block");
 
-        JsonObject config = new JsonObject();
         JsonObject toPlace = new JsonObject();
-        toPlace.addProperty("type", "minecraft:simple_state_provider");
-
-        JsonObject state = new JsonObject();
-        state.addProperty("Name", definition.blockId());
-        toPlace.add("state", state);
-
-        config.add("to_place", toPlace);
-        root.add("config", config);
+        toPlace.addProperty("id", definition.blockId());
+        root.add("to_place", toPlace);
         return root;
     }
 

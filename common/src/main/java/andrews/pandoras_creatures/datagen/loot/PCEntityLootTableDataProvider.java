@@ -105,20 +105,20 @@ public final class PCEntityLootTableDataProvider implements DataProvider {
         if (definition.affectedByLooting()) {
             functions.add(createLootingFunction(definition.lootingMin(), definition.lootingMax()));
         }
-        entry.add("functions", functions);
+        entry.add("modifier", functions);
         return entry;
     }
 
     private static JsonObject createSetCountFunction(double min, double max) {
         JsonObject function = new JsonObject();
-        function.addProperty("function", "minecraft:set_count");
+        function.addProperty("type", "minecraft:set_count");
         function.add("count", createUniformNumberProvider(min, max));
         return function;
     }
 
     private static JsonObject createLootingFunction(double min, double max) {
         JsonObject function = new JsonObject();
-        function.addProperty("function", "minecraft:enchanted_count_increase");
+        function.addProperty("type", "minecraft:enchanted_count_increase");
         function.addProperty("enchantment", LOOTING_ENCHANTMENT);
         function.add("count", createUniformNumberProvider(min, max));
         return function;
@@ -126,10 +126,10 @@ public final class PCEntityLootTableDataProvider implements DataProvider {
 
     private static JsonObject createFurnaceSmeltFunction() {
         JsonObject function = new JsonObject();
-        function.addProperty("function", "minecraft:furnace_smelt");
+        function.addProperty("type", "minecraft:furnace_smelt");
 
         JsonObject condition = new JsonObject();
-        condition.addProperty("condition", "minecraft:entity_properties");
+        condition.addProperty("type", "minecraft:entity_properties");
         condition.addProperty("entity", "this");
 
         JsonObject flags = new JsonObject();
@@ -137,10 +137,7 @@ public final class PCEntityLootTableDataProvider implements DataProvider {
         JsonObject predicate = new JsonObject();
         predicate.add("flags", flags);
         condition.add("predicate", predicate);
-
-        JsonArray conditions = new JsonArray();
-        conditions.add(condition);
-        function.add("conditions", conditions);
+        function.add("condition", condition);
         return function;
     }
 

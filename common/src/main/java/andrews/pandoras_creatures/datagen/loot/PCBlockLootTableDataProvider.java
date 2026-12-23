@@ -73,7 +73,7 @@ public final class PCBlockLootTableDataProvider implements DataProvider {
         root.addProperty("type", "minecraft:block");
 
         JsonObject copyComponents = new JsonObject();
-        copyComponents.addProperty("function", "minecraft:copy_components");
+        copyComponents.addProperty("type", "minecraft:copy_components");
         JsonArray include = new JsonArray();
         include.add("minecraft:custom_name");
         include.add("minecraft:container");
@@ -87,7 +87,7 @@ public final class PCBlockLootTableDataProvider implements DataProvider {
 
         JsonObject entry = new JsonObject();
         entry.addProperty("type", "minecraft:item");
-        entry.add("functions", functions);
+        entry.add("modifier", functions);
         entry.addProperty("name", id(blockId).toString());
 
         JsonArray entries = new JsonArray();
